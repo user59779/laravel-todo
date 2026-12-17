@@ -1,56 +1,65 @@
 # Laravel Todo App
 
-A simple task management web application built with Laravel. Users can register, log in, and manage their personal tasks through a clean, responsive interface.
+A task management web application built with Laravel 13. Users can register, log in, and manage their personal tasks through a responsive interface.
+
+## Live Demo
+
+Coming soon.
 
 ## Features
 
-- **Authentication**
-  - User registration
-  - Login and logout
-  - Protected routes for authenticated users
+### Authentication
 
-- **Task Management**
-  - Create tasks
-  - View personal tasks
-  - Edit task titles and descriptions
-  - Mark tasks as completed or active
-  - Delete tasks
+- User registration
+- Login and logout
+- Protected routes
+- Password hashing
+- Session management
 
-- **Search and Filtering**
-  - Search tasks by title or description
-  - Filter tasks by status:
-    - All tasks
-    - Active tasks
-    - Completed tasks
+### Task Management
 
-- **Sorting**
-  - Newest first
-  - Oldest first
-  - Alphabetical order (A–Z)
-  - Reverse alphabetical order (Z–A)
+- Create tasks
+- View personal tasks
+- Edit task titles and descriptions
+- Mark tasks as completed or active
+- Delete tasks
 
-- **Pagination**
-  - Display tasks in pages
-  - Preserve search and filter parameters when navigating between pages
+### Search and Filtering
 
-- **Responsive Interface**
-  - Desktop, tablet, and mobile layouts
+- Search tasks by title or description
+- Filter tasks by status:
+  - All tasks
+  - Active tasks
+  - Completed tasks
 
-- **User Data Isolation**
-  - Users can access and manage only their own tasks
+### Sorting
+
+- Newest first
+- Oldest first
+- Alphabetical order (A–Z)
+- Reverse alphabetical order (Z–A)
+
+### Pagination
+
+- Paginated task lists
+- Preserve search and filter parameters between pages
+
+### Other Features
+
+- Responsive interface for desktop, tablet, and mobile
+- User-specific task isolation
+- Database seeders with demo account and sample tasks
 
 ## Tech Stack
 
 - **Backend:** PHP, Laravel 13
-- **Database:** MySQL / MariaDB
+- **Database:** MySQL / MariaDB (local development)
 - **Frontend:** Laravel Blade, HTML, CSS
 - **CSS Framework:** Tailwind CSS 4
 - **JavaScript Build Tool:** Vite
 - **Development Environment:** DDEV, Docker
 
 ## Requirements
-
-Before installing the project, make sure you have:
 
 - PHP 8.3 or higher
 - Composer
@@ -70,12 +79,13 @@ cd laravel-todo
 
 Replace `YOUR_USERNAME` with the GitHub account name that owns the repository.
 
-### 2. Configure DDEV
+### 2. Start DDEV
 
 ```bash
-ddev config --project-type=laravel --docroot=public
 ddev start
 ```
+
+The repository includes the DDEV configuration.
 
 ### 3. Install PHP dependencies
 
@@ -91,7 +101,7 @@ Copy the example environment file:
 cp .env.example .env
 ```
 
-Make sure the database settings in `.env` match the default DDEV database configuration:
+Configure the database connection in `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -101,6 +111,8 @@ DB_DATABASE=db
 DB_USERNAME=db
 DB_PASSWORD=db
 ```
+
+These are the default database settings for a standard DDEV project.
 
 Do not commit your `.env` file to Git.
 
@@ -130,13 +142,70 @@ npm run dev
 
 Keep this command running while developing.
 
-### 9. Open the application
+### 9. Seed the database
+
+To create the demo account and sample tasks:
+
+```bash
+ddev artisan db:seed
+```
+
+The seeder creates a demo user and sample tasks.
+
+### 10. Open the application
 
 ```bash
 ddev launch
 ```
 
-DDEV will open the local application URL in your browser.
+DDEV will open the application in your browser.
+
+## Demo Account
+
+Use the following credentials to explore the application:
+
+| Field | Value |
+| --- | --- |
+| Name | Demo User |
+| Email | <demo@example.com> |
+| Password | DemoPassword123! |
+
+The demo account contains sample tasks with both completed and active statuses.
+
+**Note:** This is a public demonstration account. Do not use it for personal or sensitive information.
+
+## Database Seeders
+
+The project includes database seeders for generating demonstration data.
+
+### Seeder structure
+
+```text
+database/
+└── seeders/
+    ├── DatabaseSeeder.php
+    └── TaskSeeder.php
+```
+
+`DatabaseSeeder` calls `TaskSeeder`, which creates the demo user and sample tasks.
+
+### Run seeders
+
+```bash
+ddev artisan db:seed
+```
+
+The seeder uses `updateOrCreate()` to avoid creating duplicate demo records when executed multiple times.
+
+### Reset the database and seed it again
+
+```bash
+ddev artisan migrate:fresh --seed
+```
+
+**Warning:** This command drops all existing database tables and data before running migrations and seeders.
+
+Do not use it on a production database.
 
 ## Production Build
 
@@ -146,22 +215,26 @@ To compile frontend assets for production:
 npm run build
 ```
 
-The compiled assets are generated in the `public/build` directory.
+The generated assets are stored in:
+
+```text
+public/build/
+```
 
 ## Project Structure
 
 ```text
 laravel-todo/
 ├── app/
-│   ├── Http/
-│   │   └── Controllers/
-│   │       ├── AuthController.php
-│   │       └── TaskController.php
-│   └── Models/
-│       ├── Task.php
-│       └── User.php
+│   └── Http/
+│       └── Controllers/
+│           ├── AuthController.php
+│           └── TaskController.php
 ├── database/
-│   └── migrations/
+│   ├── migrations/
+│   └── seeders/
+│       ├── DatabaseSeeder.php
+│       └── TaskSeeder.php
 ├── resources/
 │   ├── css/
 │   ├── js/
@@ -173,6 +246,7 @@ laravel-todo/
 │   └── web.php
 ├── public/
 ├── tests/
+├── .ddev/
 ├── .env.example
 ├── composer.json
 ├── package.json
@@ -186,6 +260,7 @@ laravel-todo/
 - Task queries are scoped to the authenticated user.
 - Forms use CSRF protection.
 - User input is validated before being stored.
+- Session identifiers are regenerated after authentication.
 
 ## Database Relationships
 
@@ -198,4 +273,4 @@ The `tasks` table contains a `user_id` foreign key referencing the `users` table
 
 ## Author
 
-Developed as a portfolio project to demonstrate Laravel, PHP, database relationships, authentication, CRUD operations, and server-rendered web application development.
+Developed as a portfolio project to demonstrate PHP, Laravel, database relationships, authentication, CRUD operations, Eloquent ORM, and server-rendered web application development.
